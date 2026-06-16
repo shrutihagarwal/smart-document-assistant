@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # ── FastAPI RAG Backend ──────────────────────────────────────
+  api:
+    build: .
+    container_name: rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - CHROMA_PERSIST_DIR=/data/chroma_db
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - VECTOR_STORE=${VECTOR_STORE:-chroma}
+    volumes:
+      - chroma_data:/data/chroma_db
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Streamlit Frontend ───────────────────────────────────────
+  frontend:
+    image: python:3.11-slim
+    container_name: rag-frontend
+    working_dir: /app
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    volumes:
+      - .:/app
+    command: >
+      sh -c "pip install -q streamlit requests && streamlit run streamlit_app.py --server.port 8501 --server.address 0.0.0.0"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

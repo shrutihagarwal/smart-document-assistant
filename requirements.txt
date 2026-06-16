@@ -1,0 +1,34 @@
+# Smart Document Assistant – RAG Pipeline
+# Author: Shruti Agarwal
+# Python >= 3.10
+
+# ── Core LangChain ────────────────────────────────────────────
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+
+# ── Vector Databases ─────────────────────────────────────────
+chromadb>=0.5.0
+faiss-cpu>=1.8.0
+
+# ── Document Loaders ─────────────────────────────────────────
+pypdf>=4.0.0
+docx2txt>=0.8
+unstructured>=0.15.0
+
+# ── OpenAI ───────────────────────────────────────────────────
+openai>=1.40.0
+
+# ── Backend ──────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.12
+pydantic>=2.8.0
+
+# ── Frontend ─────────────────────────────────────────────────
+streamlit>=1.38.0
+requests>=2.32.0
+
+# ── Utilities ────────────────────────────────────────────────
+python-dotenv>=1.0.0
+tiktoken>=0.7.0
